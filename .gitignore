@@ -11,4 +11,8 @@ analysis_output
 frames_output
 .video_cache
 
+video_output
+video_output_old
+
+
 

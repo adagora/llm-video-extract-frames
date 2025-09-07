@@ -22,8 +22,10 @@ npm run cli -- "video.mp4" "describe what happens in this video"
 
 - 🎬 **Frame Extraction**: Extract frames at custom FPS with timestamps
 - 🤖 **AI Analysis**: Analyze frames with Gemini 2.5 Flash
+- 🎨 **Frame Modification**: Modify frames using Gemini (blur faces, add effects, etc.)
+- 🎥 **Video Reconstruction**: Create new video from modified frames
 - 💰 **Cost Tracking**: Real-time cost calculation and display
-- 💾 **Save Results**: Save frames and reports to custom directories
+- 💾 **Save Results**: Save frames, reports, and modified videos
 - 🔄 **Smart Caching**: Skip already processed videos
 - ⚡ **Fast Processing**: Optimized for performance
 
@@ -44,6 +46,12 @@ video-frames "video.mp4" "analyze" --no-cache
 
 # Extract frames only (no AI analysis)
 video-frames "video.mp4?fps=1"
+
+# Modify frames with Gemini (blur faces in specific time range)
+video-frames "video.mp4?fps=2" "blur all faces in frames 5-10" --modify-frames --time-range 10-20
+
+# Create video from modified frames
+video-frames "video.mp4" --reconstruct-video -o ./output
 ```
 
 ### CLI Options
@@ -52,6 +60,19 @@ video-frames "video.mp4?fps=1"
 - `-s, --save-report` - Save analysis report to file
 - `--no-cache` - Skip cache check
 - `-m, --model <model>` - Gemini model (default: gemini-1.5-flash)
+- `--modify-frames` - Enable frame modification mode
+- `--time-range <range>` - Time range for modification (e.g., "10-20" seconds)
+- `--reconstruct-video` - Create video from modified frames
+
+```
+node dist/cli.js modify tests/Mieszkanie.mp4 'add bright fireworks' --time-range '0-0.1' --output 'video_output' --model 'models/gemini-2.5-flash-image-preview' --reconstruct --with-cost-estimate
+```
+
+reconstruct video
+
+```
+cd /Users/gora/AI_Project/frames_video && node dist/cli.js reconstruct video_output --output video_output/modified_video.mp4 --fps 59.94 --audio tests/Mieszkanie.mp4
+```
 
 ## Cost Tracking
 

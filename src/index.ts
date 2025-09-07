@@ -14,14 +14,15 @@ const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY || "");
 async function analyzeVideoWithFrames(
   videoPath: string,
   prompt: string,
-  outputDir?: string
+  outputDir?: string,
+  modelName: string = "models/gemini-2.5-flash-image-preview"
 ): Promise<string> {
   const attachments = await extractFrames(videoPath, outputDir);
 
   // Log frames being sent to Gemini
   console.log(`🚀 Sending ${attachments.length} frames to Gemini for analysis`);
 
-  const model = genAI.getGenerativeModel({ model: "gemini-1.5-flash" });
+  const model = genAI.getGenerativeModel({ model: modelName });
 
   const imageParts: any[] = [];
   let totalInputTokens = 0;
